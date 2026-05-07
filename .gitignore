@@ -1,0 +1,11 @@
+# Build output
+build/
+
+# OpenCV local install
+opencv_install/
+
+# MNIST data
+mnist/
+
+# macOS
+.DS_Store
