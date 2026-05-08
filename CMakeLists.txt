@@ -9,9 +9,11 @@ find_package(OpenCV REQUIRED)
 include_directories(${OpenCV_INCLUDE_DIRS})
 
 add_executable(app main.cpp diffusion.cpp)
+add_executable(app_lmlp main_lmlp.cpp diffusion.cpp)
 
 # Links your local binaries to your executable
 target_link_libraries(app ${OpenCV_LIBS})
+target_link_libraries(app_lmlp ${OpenCV_LIBS})
 #target_compile_options(app PRIVATE -fsanitize=address -g)
 #target_link_options(app PRIVATE -fsanitize=address)
 set(CMAKE_CXX_FLAGS "-O3 -march=native")
