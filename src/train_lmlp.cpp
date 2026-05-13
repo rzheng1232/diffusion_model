@@ -1,4 +1,7 @@
 #include "diffusion.h"
+#include "models.h"
+
+#include <algorithm>
 #include <iostream>
 int main(){
     float learning_rate = 1e-3f;
