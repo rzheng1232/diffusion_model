@@ -11,8 +11,8 @@ class base_model {
     virtual std::vector<float> forward_pass(std::vector<float> data) = 0;  // pure virtual
     virtual void backprop(std::vector<float> pred, std::vector<float> actual, int batch_size) = 0;
     virtual void update(float learning_rate) = 0;
-    virtual void debug() {}  // optional, default empty implementation
-    virtual ~base_model() {}  // virtual destructor, important for inheritance
+    virtual void debug() {}
+    virtual ~base_model() {}
 };
 class cnn : public base_model{
     public:

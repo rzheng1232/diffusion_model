@@ -87,7 +87,7 @@ void cnn::backprop(std::vector<float> pred, std::vector<float> actual, int batch
     for (int l = (int)layers_.size()-1; l >= (int)layers_.size()-2; l--){
         grad_input = layers_[l]->backward(grad_input);
     }
-    // drop gradients for skip pixels (784) and t scalar (1) — these don't flow to conv layers
+    // drop gradients for skip pixels (784) and t scalar (1)
     grad_input.erase(grad_input.end() - 785, grad_input.end());
     // conv layers backward
     for (int l = (int)layers_.size()-3; l >= 0; l--){
