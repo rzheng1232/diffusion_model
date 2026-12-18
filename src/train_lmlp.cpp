@@ -25,5 +25,5 @@ int main(){
         float clamped = std::max(-1.0f, std::min(1.0f, sample_image_raw[i]));
         img_bytes[i] = (unsigned char)((clamped + 1.0f) / 2.0f * 255.0f);
     }
-    n.displayImage(img_bytes);
+    // n.displayImage(img_bytes);
 }

@@ -1,6 +1,6 @@
 #include "diffusion.h"
 #include "models.h"
-
+#include "utils.h"
 #include <algorithm>
 #include <iostream>
 int main(){
@@ -14,7 +14,6 @@ int main(){
     cnn model(std::vector<Layer*>{});
     model.add_layer(new ConvLayer(28, 28, 3, 2, 32, true));   // conv1
     model.add_layer(new ConvLayer(28, 28, 3, 32, 32, true));  // conv2
-    // model.add_layer(new ConvLayer(28, 28, 1, 32, 1, false));   // conv3
     model.add_layer(new FCLayer(25873, 1024, true));         // fc1: 25088 conv + 784 skip + 1 t
     model.add_layer(new FCLayer(1024, 784, false)); 
     diffusion n = diffusion(&model, learning_rate, batch_size);
@@ -38,5 +37,5 @@ int main(){
         img_bytes[i] = (unsigned char)((clamped + 1.0f) / 2.0f * 255.0f);
     }
     model.saveWeights("weights.bin");
-    n.displayImage(img_bytes);
+    displayImage(img_bytes);
 }

@@ -21,6 +21,7 @@ add_library(diffusion_core
     src/layers.cpp
     src/models.cpp
     src/latmlp.cpp
+    src/utils.cpp
 )
 
 target_include_directories(diffusion_core
