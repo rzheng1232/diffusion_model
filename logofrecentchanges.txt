@@ -1,9 +1,0 @@
-implemented basic MLP with forwardpass and backprop to predict noise for my diffusion model (did not work, loss only dropped to around 1 (basically predicting nothing))
-also tried using a simple version of a more targeted architecture for spatial processing (lateralization mlp), did not work, same performance as MLP normally
-decided to switch to using CNN for the noise prediction, since it has much more superior image processing capabilities (under the recommmendation of gokul)
-CNN did not do well, still got stuck at 1 loss for some reason. DRIVING ME CRAZY
-People suggested instead of relying on only SGD, use an adam optimizer to improve adaptive learning capabilities and training time
-after some debugging it worked! kinda, still had nonsensical outputs when sampled but at least loss is dropping below 1 like a realistic model would!
-deleted conv layer 3: (new ConvLayer(28, 28, 1, 32, 1, false)) because shrinking down to 1 channel significant reduced information capabilities and bottlenecked cnn
-added filtering to images to try and train on only one class of number to see if that would improve noise prediction capabilities, because previously even with adam optimizer 
-    implemented in the network the loss would not drop below 0.7 (when sampled basically just noise). Just want something to work 🫩
