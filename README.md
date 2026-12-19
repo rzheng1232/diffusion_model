@@ -40,7 +40,6 @@ To sample an image:
 ```
 ./app
 ```
-(i know the naming kinda sucks, when i get a chance lol)
 
 If you want to use my pretrained weights, move the binaries from the pretrained weights directory into your build directory and run the sampler:
 ```
